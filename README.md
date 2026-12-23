@@ -120,6 +120,21 @@ Evaluated once on frozen `qwen3:4b-instruct-2507-q4_K_M` (`0edcdef34593`, 100% C
 
 ---
 
+## Extension: Controlled Time-Series Similarity Benchmark
+
+A small, independent offline experiment compares three classical retrieval methods: raw Euclidean distance, zero-lag Pearson correlation distance, and z-normalised band-limited Dynamic Time Warping (DTW). It uses **160 controlled synthetic queries** (four waveform families, five perturbation scenarios; no operational or EMT simulation recordings in this extension). The original HVDC ingestion and agent benchmark are unchanged.
+
+```powershell
+python -m gridevidence.similarity
+python -m unittest discover -s tests -p test_similarity.py -v
+```
+
+All three methods run with Python's standard library alone; no model, GPU, paid API, or raw workbook download is required. The experiment is reproducible with a fixed seed and exports the [complete results and methodological limitations](reports/similarity/README.md).
+
+![Synthetic time-series matching results](reports/similarity/results.svg)
+
+---
+
 ## Key Limitations
 
 - **Small sample:** 12 benchmark questions across 2 EMT simulation runs (not 12 independent physical faults); no statistical significance claims.
