@@ -1,0 +1,100 @@
+{
+  "data": "controlled synthetic waveforms; not operational or EMT simulation recordings",
+  "seed": 20261223,
+  "samples": 96,
+  "repeats_per_family_scenario": 8,
+  "reference_families": [
+    "short_dip",
+    "long_dip",
+    "positive_pulse",
+    "damped_oscillation"
+  ],
+  "dtw_window_samples": 16,
+  "query_count": 160,
+  "overall": {
+    "euclidean": {
+      "correct": 136,
+      "total": 160
+    },
+    "correlation": {
+      "correct": 128,
+      "total": 160
+    },
+    "dtw": {
+      "correct": 158,
+      "total": 160
+    }
+  },
+  "by_scenario": {
+    "amplitude_offset": {
+      "euclidean": {
+        "correct": 25,
+        "total": 32
+      },
+      "correlation": {
+        "correct": 32,
+        "total": 32
+      },
+      "dtw": {
+        "correct": 32,
+        "total": 32
+      }
+    },
+    "time_shift": {
+      "euclidean": {
+        "correct": 28,
+        "total": 32
+      },
+      "correlation": {
+        "correct": 18,
+        "total": 32
+      },
+      "dtw": {
+        "correct": 32,
+        "total": 32
+      }
+    },
+    "duration": {
+      "euclidean": {
+        "correct": 31,
+        "total": 32
+      },
+      "correlation": {
+        "correct": 31,
+        "total": 32
+      },
+      "dtw": {
+        "correct": 31,
+        "total": 32
+      }
+    },
+    "noise": {
+      "euclidean": {
+        "correct": 32,
+        "total": 32
+      },
+      "correlation": {
+        "correct": 32,
+        "total": 32
+      },
+      "dtw": {
+        "correct": 32,
+        "total": 32
+      }
+    },
+    "combined": {
+      "euclidean": {
+        "correct": 20,
+        "total": 32
+      },
+      "correlation": {
+        "correct": 15,
+        "total": 32
+      },
+      "dtw": {
+        "correct": 31,
+        "total": 32
+      }
+    }
+  }
+}
