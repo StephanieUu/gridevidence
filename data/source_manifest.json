@@ -1,0 +1,308 @@
+{
+  "manifest_version": "1.0.0-gate0-frozen",
+  "status": "approved_frozen_gate0",
+  "alignment_policy": {
+    "method": "merge_asof_within_case_and_clock",
+    "default_tolerance_s": 0.0001,
+    "reference_sources_by_case": {
+      "case_fig11_f1_transient": {
+        "source_id": "fig11_voltages",
+        "sheet": "Voltages",
+        "time_range_s": [0.0, 0.7],
+        "expected_samples": 1751
+      },
+      "case_fig12_f2_transient": {
+        "source_id": "fig12_converter_currents",
+        "sheet": "Converter Currents",
+        "time_range_s": [0.0, 0.8],
+        "expected_samples": 2001
+      }
+    },
+    "rationale": "Both selected simulation cases have uniform sampling cadence dt = 0.0004 s (2.5 kHz, Nyquist-adjacent half-step = 0.0002 s) with zero missing timestamps and zero duplicates. Each case has an explicit reference time grid: Figure 11 'Voltages' (0.0-0.7 s, 1751 rows) and Figure 12 'Converter Currents' (0.0-0.8 s, 2001 rows). Certain sheets exported from the same EMT simulation run exhibit a constant +0.00002 s (20 us) time-grid offset (Figure_11 'C1- Arm currents'; Figure_12 'Converter Voltages', 'Cable currents', and 'Reactive Power'). Setting tolerance_s = 0.0001 s (0.1 ms = 25% of dt) is 5x larger than the observed 20 us offset (absorbing IEEE-754 floating-point rounding) while remaining strictly below 0.5 * dt (0.0002 s) so a reference timestamp can never ambiguously match two neighbouring samples or bridge a missing-sample gap. Unmatched boundary rows (e.g., t = 0.8000 s in Figure_12 where offset sheets end at 0.79962 s) stay null without interpolation. Cross-case and cross-clock joins are strictly prohibited."
+  },
+  "snapshot_policy": {
+    "max_channels": 4,
+    "samples_per_channel": 32,
+    "sampling_strategy": "uniform_index_including_first_and_last",
+    "default_channels_by_case": {
+      "case_fig11_f1_transient": ["vc1_kv", "ic1_ka", "pc1_mw", "qc1_mvar"],
+      "case_fig12_f2_transient": ["vc1_kv", "ic1_ka", "pc1_mw", "qc1_mvar"]
+    }
+  },
+  "dataset": {
+    "title": "Data for: \"DC Fault Management Strategy for Continuous Operation of HVDC Grids based on Customized Hybrid MMC\"",
+    "publisher": "University of Strathclyde",
+    "publication_year": 2021,
+    "doi": "10.15129/856d4919-396e-4dcc-9841-f5ffb778b164",
+    "catalogue_url": "https://pureportal.strath.ac.uk/en/datasets/856d4919-396e-4dcc-9841-f5ffb778b164",
+    "licence": "CC-BY-4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+    "verified_at": "2026-12-23T00:43:00+01:00"
+  },
+  "sources": [
+    {
+      "source_id": "fig11_voltages",
+      "path": "data/raw/Figure_11.xlsx",
+      "sha256": "8b4d95e09e4b24b007e570a437d8aaf96816df600584f73e3cc577b478ff619b",
+      "source_url": "https://doi.org/10.15129/856d4919-396e-4dcc-9841-f5ffb778b164",
+      "licence": "CC-BY-4.0",
+      "retrieved_at": "2026-12-23T00:43:00+01:00",
+      "sheet": "Voltages",
+      "header_row": 2,
+      "case_id": "case_fig11_f1_transient",
+      "case_description": "Strathclyde 4-terminal HVDC EMT simulation run (Figure 11 series, 0.0-0.7 s, dt = 0.4 ms; LDC = 50 mH, tbr = 8 ms). Published research simulation data.",
+      "clock_id": "fig11_sim_clock",
+      "time_column": "Time [s]",
+      "time_unit": "s",
+      "signals": [
+        {"column": "VC1 [kV]", "signal_id": "vc1_kv", "unit": "kV", "notes": "Converter C1 DC terminal voltage (Figure 11a)"},
+        {"column": "VC2 [kV]", "signal_id": "vc2_kv", "unit": "kV", "notes": "Converter C2 DC terminal voltage (Figure 11a)"},
+        {"column": "VC3 [kV]", "signal_id": "vc3_kv", "unit": "kV", "notes": "Converter C3 DC terminal voltage (Figure 11a)"},
+        {"column": "VC4 [kV]", "signal_id": "vc4_kv", "unit": "kV", "notes": "Converter C4 DC terminal voltage (Figure 11a)"}
+      ]
+    },
+    {
+      "source_id": "fig11_currents",
+      "path": "data/raw/Figure_11.xlsx",
+      "sha256": "8b4d95e09e4b24b007e570a437d8aaf96816df600584f73e3cc577b478ff619b",
+      "source_url": "https://doi.org/10.15129/856d4919-396e-4dcc-9841-f5ffb778b164",
+      "licence": "CC-BY-4.0",
+      "retrieved_at": "2026-12-23T00:43:00+01:00",
+      "sheet": "Currents",
+      "header_row": 2,
+      "case_id": "case_fig11_f1_transient",
+      "case_description": "Strathclyde 4-terminal HVDC EMT simulation run (Figure 11 series, 0.0-0.7 s, dt = 0.4 ms; LDC = 50 mH, tbr = 8 ms). Published research simulation data.",
+      "clock_id": "fig11_sim_clock",
+      "time_column": "Time [s]",
+      "time_unit": "s",
+      "signals": [
+        {"column": "IC1 [kA]", "signal_id": "ic1_ka", "unit": "kA", "notes": "Converter C1 DC current (Figure 11b)"},
+        {"column": "IC2 [kA]", "signal_id": "ic2_ka", "unit": "kA", "notes": "Converter C2 DC current (Figure 11b)"},
+        {"column": "IC3 [kA]", "signal_id": "ic3_ka", "unit": "kA", "notes": "Converter C3 DC current (Figure 11b)"},
+        {"column": "IC4 [kA]", "signal_id": "ic4_ka", "unit": "kA", "notes": "Converter C4 DC current (Figure 11b)"}
+      ]
+    },
+    {
+      "source_id": "fig11_active_power",
+      "path": "data/raw/Figure_11.xlsx",
+      "sha256": "8b4d95e09e4b24b007e570a437d8aaf96816df600584f73e3cc577b478ff619b",
+      "source_url": "https://doi.org/10.15129/856d4919-396e-4dcc-9841-f5ffb778b164",
+      "licence": "CC-BY-4.0",
+      "retrieved_at": "2026-12-23T00:43:00+01:00",
+      "sheet": "Active Power",
+      "header_row": 2,
+      "case_id": "case_fig11_f1_transient",
+      "case_description": "Strathclyde 4-terminal HVDC EMT simulation run (Figure 11 series, 0.0-0.7 s, dt = 0.4 ms; LDC = 50 mH, tbr = 8 ms). Published research simulation data.",
+      "clock_id": "fig11_sim_clock",
+      "time_column": "Time [s]",
+      "time_unit": "s",
+      "signals": [
+        {"column": "PC1 [MW]", "signal_id": "pc1_mw", "unit": "MW", "notes": "Converter C1 active power (Figure 11c)"},
+        {"column": "PC2 [MW]", "signal_id": "pc2_mw", "unit": "MW", "notes": "Converter C2 active power (Figure 11c)"},
+        {"column": "PC3 [MW]", "signal_id": "pc3_mw", "unit": "MW", "notes": "Converter C3 active power (Figure 11c)"},
+        {"column": "PC4 [MW]", "signal_id": "pc4_mw", "unit": "MW", "notes": "Converter C4 active power (Figure 11c)"}
+      ]
+    },
+    {
+      "source_id": "fig11_reactive_power",
+      "path": "data/raw/Figure_11.xlsx",
+      "sha256": "8b4d95e09e4b24b007e570a437d8aaf96816df600584f73e3cc577b478ff619b",
+      "source_url": "https://doi.org/10.15129/856d4919-396e-4dcc-9841-f5ffb778b164",
+      "licence": "CC-BY-4.0",
+      "retrieved_at": "2026-12-23T00:43:00+01:00",
+      "sheet": "Reactive Power",
+      "header_row": 2,
+      "case_id": "case_fig11_f1_transient",
+      "case_description": "Strathclyde 4-terminal HVDC EMT simulation run (Figure 11 series, 0.0-0.7 s, dt = 0.4 ms; LDC = 50 mH, tbr = 8 ms). Published research simulation data.",
+      "clock_id": "fig11_sim_clock",
+      "time_column": "Time [s]",
+      "time_unit": "s",
+      "signals": [
+        {"column": "QC1 [MVar]", "signal_id": "qc1_mvar", "unit": "MVar", "notes": "Converter C1 reactive power (Figure 11d)"},
+        {"column": "QC2 [MVar]", "signal_id": "qc2_mvar", "unit": "MVar", "notes": "Converter C2 reactive power (Figure 11d)"},
+        {"column": "QC3 [MVar]", "signal_id": "qc3_mvar", "unit": "MVar", "notes": "Converter C3 reactive power (Figure 11d)"},
+        {"column": "QC4 [MVar]", "signal_id": "qc4_mvar", "unit": "MVar", "notes": "Converter C4 reactive power (Figure 11d)"}
+      ]
+    },
+    {
+      "source_id": "fig11_c1_arm_currents",
+      "path": "data/raw/Figure_11.xlsx",
+      "sha256": "8b4d95e09e4b24b007e570a437d8aaf96816df600584f73e3cc577b478ff619b",
+      "source_url": "https://doi.org/10.15129/856d4919-396e-4dcc-9841-f5ffb778b164",
+      "licence": "CC-BY-4.0",
+      "retrieved_at": "2026-12-23T00:43:00+01:00",
+      "sheet": "C1- Arm currents",
+      "header_row": 2,
+      "case_id": "case_fig11_f1_transient",
+      "case_description": "Strathclyde 4-terminal HVDC EMT simulation run (Figure 11 series, 0.0-0.7 s, dt = 0.4 ms; LDC = 50 mH, tbr = 8 ms). Published research simulation data.",
+      "clock_id": "fig11_sim_clock",
+      "time_column": "Time [s]",
+      "time_unit": "s",
+      "signals": [
+        {"column": "Phase A - Current [ kA]", "signal_id": "iarm_c1_a_ka", "unit": "kA", "notes": "Converter C1 upper arm phase A current (20 us offset on same simulation clock)"},
+        {"column": "Phase B - Current [ kA]", "signal_id": "iarm_c1_b_ka", "unit": "kA", "notes": "Converter C1 upper arm phase B current (20 us offset on same simulation clock)"},
+        {"column": "Phase C - Current [ kA]", "signal_id": "iarm_c1_c_ka", "unit": "kA", "notes": "Converter C1 upper arm phase C current (20 us offset on same simulation clock)"}
+      ]
+    },
+    {
+      "source_id": "fig12_converter_voltages",
+      "path": "data/raw/Figure_12.xlsx",
+      "sha256": "0a003706b2dded60075b19c2daea218bcbafb96b9e67b9d7607e6ea776af8c34",
+      "source_url": "https://doi.org/10.15129/856d4919-396e-4dcc-9841-f5ffb778b164",
+      "licence": "CC-BY-4.0",
+      "retrieved_at": "2026-12-23T00:43:00+01:00",
+      "sheet": "Converter Voltages",
+      "header_row": 2,
+      "case_id": "case_fig12_f2_transient",
+      "case_description": "Strathclyde 4-terminal HVDC EMT simulation run (Figure 12 series, 0.0-0.8 s, dt = 0.4 ms; LDC = 50 mH, tbr = 8 ms). Published research simulation data.",
+      "clock_id": "fig12_sim_clock",
+      "time_column": "Time [s]",
+      "time_unit": "s",
+      "signals": [
+        {"column": "VC1 [kV]", "signal_id": "vc1_kv", "unit": "kV", "notes": "Converter C1 DC terminal voltage (20 us offset, 2000 rows up to 0.79962 s)"},
+        {"column": "VC2 [kV]", "signal_id": "vc2_kv", "unit": "kV", "notes": "Converter C2 DC terminal voltage (20 us offset, 2000 rows up to 0.79962 s)"},
+        {"column": "VC3 [kV]", "signal_id": "vc3_kv", "unit": "kV", "notes": "Converter C3 DC terminal voltage (20 us offset, 2000 rows up to 0.79962 s)"},
+        {"column": "VC4 [kV]", "signal_id": "vc4_kv", "unit": "kV", "notes": "Converter C4 DC terminal voltage (20 us offset, 2000 rows up to 0.79962 s)"}
+      ]
+    },
+    {
+      "source_id": "fig12_converter_currents",
+      "path": "data/raw/Figure_12.xlsx",
+      "sha256": "0a003706b2dded60075b19c2daea218bcbafb96b9e67b9d7607e6ea776af8c34",
+      "source_url": "https://doi.org/10.15129/856d4919-396e-4dcc-9841-f5ffb778b164",
+      "licence": "CC-BY-4.0",
+      "retrieved_at": "2026-12-23T00:43:00+01:00",
+      "sheet": "Converter Currents",
+      "header_row": 2,
+      "case_id": "case_fig12_f2_transient",
+      "case_description": "Strathclyde 4-terminal HVDC EMT simulation run (Figure 12 series, 0.0-0.8 s, dt = 0.4 ms; LDC = 50 mH, tbr = 8 ms). Published research simulation data.",
+      "clock_id": "fig12_sim_clock",
+      "time_column": "Time [s]",
+      "time_unit": "s",
+      "signals": [
+        {"column": "IC1 [kA]", "signal_id": "ic1_ka", "unit": "kA", "notes": "Converter C1 DC current (2001 rows, 0.0-0.8 s)"},
+        {"column": "IC2 [kA]", "signal_id": "ic2_ka", "unit": "kA", "notes": "Converter C2 DC current (2001 rows, 0.0-0.8 s)"},
+        {"column": "IC3 [kA]", "signal_id": "ic3_ka", "unit": "kA", "notes": "Converter C3 DC current (2001 rows, 0.0-0.8 s)"},
+        {"column": "IC4 [kA]", "signal_id": "ic4_ka", "unit": "kA", "notes": "Converter C4 DC current (2001 rows, 0.0-0.8 s)"}
+      ]
+    },
+    {
+      "source_id": "fig12_cable_currents",
+      "path": "data/raw/Figure_12.xlsx",
+      "sha256": "0a003706b2dded60075b19c2daea218bcbafb96b9e67b9d7607e6ea776af8c34",
+      "source_url": "https://doi.org/10.15129/856d4919-396e-4dcc-9841-f5ffb778b164",
+      "licence": "CC-BY-4.0",
+      "retrieved_at": "2026-12-23T00:43:00+01:00",
+      "sheet": "Cable currents",
+      "header_row": 2,
+      "case_id": "case_fig12_f2_transient",
+      "case_description": "Strathclyde 4-terminal HVDC EMT simulation run (Figure 12 series, 0.0-0.8 s, dt = 0.4 ms; LDC = 50 mH, tbr = 8 ms). Published research simulation data.",
+      "clock_id": "fig12_sim_clock",
+      "time_column": "Time [s]",
+      "time_unit": "s",
+      "signals": [
+        {"column": "Iline12 [kA]", "signal_id": "iline12_ka", "unit": "kA", "notes": "Cable L12 positive-pole current (20 us offset, 2000 rows)"},
+        {"column": "Iline13 [kA]", "signal_id": "iline13_ka", "unit": "kA", "notes": "Cable L13 positive-pole current (20 us offset, 2000 rows)"},
+        {"column": "Iline14 [kA]", "signal_id": "iline14_ka", "unit": "kA", "notes": "Cable L14 positive-pole current (20 us offset, 2000 rows)"}
+      ]
+    },
+    {
+      "source_id": "fig12_active_power",
+      "path": "data/raw/Figure_12.xlsx",
+      "sha256": "0a003706b2dded60075b19c2daea218bcbafb96b9e67b9d7607e6ea776af8c34",
+      "source_url": "https://doi.org/10.15129/856d4919-396e-4dcc-9841-f5ffb778b164",
+      "licence": "CC-BY-4.0",
+      "retrieved_at": "2026-12-23T00:43:00+01:00",
+      "sheet": "Active Power",
+      "header_row": 2,
+      "case_id": "case_fig12_f2_transient",
+      "case_description": "Strathclyde 4-terminal HVDC EMT simulation run (Figure 12 series, 0.0-0.8 s, dt = 0.4 ms; LDC = 50 mH, tbr = 8 ms). Published research simulation data.",
+      "clock_id": "fig12_sim_clock",
+      "time_column": "Time [s]",
+      "time_unit": "s",
+      "signals": [
+        {"column": "PC1 [MW]", "signal_id": "pc1_mw", "unit": "MW", "notes": "Converter C1 active power (2001 rows, 0.0-0.8 s)"},
+        {"column": "PC2 [MW]", "signal_id": "pc2_mw", "unit": "MW", "notes": "Converter C2 active power (2001 rows, 0.0-0.8 s)"},
+        {"column": "PC3 [MW]", "signal_id": "pc3_mw", "unit": "MW", "notes": "Converter C3 active power (2001 rows, 0.0-0.8 s)"},
+        {"column": "PC4 [MW]", "signal_id": "pc4_mw", "unit": "MW", "notes": "Converter C4 active power (2001 rows, 0.0-0.8 s)"}
+      ]
+    },
+    {
+      "source_id": "fig12_reactive_power",
+      "path": "data/raw/Figure_12.xlsx",
+      "sha256": "0a003706b2dded60075b19c2daea218bcbafb96b9e67b9d7607e6ea776af8c34",
+      "source_url": "https://doi.org/10.15129/856d4919-396e-4dcc-9841-f5ffb778b164",
+      "licence": "CC-BY-4.0",
+      "retrieved_at": "2026-12-23T00:43:00+01:00",
+      "sheet": "Reactive Power",
+      "header_row": 2,
+      "case_id": "case_fig12_f2_transient",
+      "case_description": "Strathclyde 4-terminal HVDC EMT simulation run (Figure 12 series, 0.0-0.8 s, dt = 0.4 ms; LDC = 50 mH, tbr = 8 ms). Published research simulation data.",
+      "clock_id": "fig12_sim_clock",
+      "time_column": "Time [s]",
+      "time_unit": "s",
+      "signals": [
+        {"column": "QC1 [MVar]", "signal_id": "qc1_mvar", "unit": "MVar", "notes": "Converter C1 reactive power (20 us offset, 2000 rows)"},
+        {"column": "QC2 [MVar]", "signal_id": "qc2_mvar", "unit": "MVar", "notes": "Converter C2 reactive power (20 us offset, 2000 rows)"},
+        {"column": "QC3 [MVar]", "signal_id": "qc3_mvar", "unit": "MVar", "notes": "Converter C3 reactive power (20 us offset, 2000 rows)"},
+        {"column": "QC4 [MVar]", "signal_id": "qc4_mvar", "unit": "MVar", "notes": "Converter C4 reactive power (20 us offset, 2000 rows)"}
+      ]
+    },
+    {
+      "source_id": "fig12_c1_arm_currents",
+      "path": "data/raw/Figure_12.xlsx",
+      "sha256": "0a003706b2dded60075b19c2daea218bcbafb96b9e67b9d7607e6ea776af8c34",
+      "source_url": "https://doi.org/10.15129/856d4919-396e-4dcc-9841-f5ffb778b164",
+      "licence": "CC-BY-4.0",
+      "retrieved_at": "2026-12-23T00:43:00+01:00",
+      "sheet": "C1- Arm currents",
+      "header_row": 2,
+      "case_id": "case_fig12_f2_transient",
+      "case_description": "Strathclyde 4-terminal HVDC EMT simulation run (Figure 12 series, 0.0-0.8 s, dt = 0.4 ms; LDC = 50 mH, tbr = 8 ms). Published research simulation data.",
+      "clock_id": "fig12_sim_clock",
+      "time_column": "Time [s]",
+      "time_unit": "s",
+      "signals": [
+        {"column": "Phase A - Current [ kA]", "signal_id": "iarm_c1_a_ka", "unit": "kA", "notes": "Converter C1 upper arm phase A current (2001 rows, 0.0-0.8 s)"},
+        {"column": "Phase B - Current [ kA]", "signal_id": "iarm_c1_b_ka", "unit": "kA", "notes": "Converter C1 upper arm phase B current (2001 rows, 0.0-0.8 s)"},
+        {"column": "Phase C - Current [ kA]", "signal_id": "iarm_c1_c_ka", "unit": "kA", "notes": "Converter C1 upper arm phase C current (2001 rows, 0.0-0.8 s)"}
+      ]
+    }
+  ],
+  "profiled_excluded_assets": [
+    {
+      "path": "data/raw/Figure_4.xlsx",
+      "sha256": "02995346840c31ba96a51b2ec1e31e0c23eeac4009c2774dae240be65d00c0bd",
+      "bytes": 113978,
+      "reason": "Parametric FB-SM ratio sweep (R = 0-35%, 0.095-0.125 s); profiled and kept out of V1 two-case scope to maintain a clean, bounded two-case PoC."
+    },
+    {
+      "path": "data/raw/Figure_7.xlsx",
+      "sha256": "33381d0ec820e3cddfdbe2f59d371c24c5d67206fbd5c195c16899fea8a49e7c",
+      "bytes": 10927,
+      "reason": "Non-time-series parametric summary table (tbr [ms] vs R% across LDC values), not a time-series waveform."
+    },
+    {
+      "path": "data/raw/Figure_8.xlsx",
+      "sha256": "34f31a862b179cb2e37d8c3bf8ff564494224c7c880b21ec65a5fd7922c7e2df",
+      "bytes": 293175,
+      "reason": "Case A/B/C comparison for fault F1 at tbr = 10 ms; profiled and kept out of V1 two-case scope to keep V1 focused on the two full multi-signal runs (Figure 11 and Figure 12)."
+    },
+    {
+      "path": "data/raw/Figure_9.xlsx",
+      "sha256": "7848f7e7a7f796fada680e0013cb554d0fe86c257f343aacd4926c1d89b28205",
+      "bytes": 239382,
+      "reason": "Phase A arm current comparison across Cases A/B/C (0.08004-0.2 s); kept out of V1 two-case scope alongside Figure 8."
+    },
+    {
+      "path": "data/raw/Figure_11.xlsx",
+      "sheet": "C1 - Chainlink voltages / C3 - Chainlink Voltages / C3 - Arm currents",
+      "reason": "C3 - Chainlink Voltages has a conflicting row-1 banner ('Converter 1') and side-by-side duplicate 'Time [s]' columns; excluded to avoid ambiguous provenance."
+    },
+    {
+      "path": "data/raw/Figure_12.xlsx",
+      "sheet": "Cable voltages / C3-Transformer secondary voltag",
+      "reason": "'Cable voltages' repeats 'positive pole' banner over negative-pole Un columns; 'C3-Transformer secondary voltag' has conflicting sheet name (C3) vs row-1 banner (C1). Excluded to avoid unresolved provenance."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Environment & secrets
+.env
+.env.local
+
+# Raw data, local caches, SQLite databases, and unlicensed full-text documents
+data/raw/*
+!data/raw/.gitkeep
+data/local/
+knowledge/local/*
+!knowledge/local/.gitkeep
+*.db
+*.sqlite
+*.sqlite3
+
+# Local run traces (release only reviewed safe examples)
+reports/traces/
+*.trace.jsonl
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
